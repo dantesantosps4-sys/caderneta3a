@@ -1,71 +1,14 @@
-# 📒 Caderneta 3A
+# SupeRios
 
-Sistema escolar premium de controle de vendas a prazo (fiado).
+Landing page do Supermercado SupeRios, em Monsenhor Tabosa, Ceará. HTML, CSS e JavaScript puros, sem etapa de build.
 
-## 🚀 Como executar
+- `index.html`: conteúdo
+- `estilo.css`: visual
+- `filme.js`: abertura (WebGL), frutas do hortifruti, rio da história, menu, fotos ampliadas e horário
+- `assets/`: logo e fotos de superios.com.br, fontes Archivo (reduzida em titulo e texto) e Yellowtail (licença OFL)
 
-### Opção 1 — Arquivo direto (sem instalação)
-Abra o `index.html` direto no navegador. Funciona sem servidor!
+Para ver no computador: `python3 -m http.server` e abrir http://localhost:8000
 
-### Opção 2 — Com Vite (recomendado)
+Antes do lançamento oficial, remova a tag `noindex` e o aviso de proposta no rodapé do `index.html`.
 
-```bash
-# Instalar dependências
-npm install
-
-# Rodar em desenvolvimento
-npm run dev -- --host
-
-# Acessar em:
-http://localhost:3000
-```
-
-### Opção 3 — Termux Android
-
-```bash
-pkg install nodejs
-npm install
-npm run dev -- --host
-# Acesse: http://localhost:3000
-```
-
-## ⚙️ Configuração Supabase
-
-### 1. Configure a ANON KEY no index.html
-
-Abra `index.html` e substitua:
-```js
-const SUPABASE_KEY = "COLOQUE_SUA_ANON_KEY_AQUI";
-```
-pela sua chave do Supabase (Dashboard → Settings → API → anon public).
-
-### 2. Execute o SQL no Supabase
-
-No painel do Supabase → SQL Editor, execute o conteúdo de `supabase.sql`.
-
-### 3. Pronto!
-
-O app conectará automaticamente e salvará todos os dados no Supabase.
-
-> **Sem Supabase?** O app funciona em modo offline usando localStorage.
-
-## 📱 Funcionalidades
-
-- **Dashboard** — métricas, gráficos, top devedores
-- **Clientes** — cadastro automático, histórico, edição
-- **Vendas** — registro rápido, múltiplas por cliente
-- **Pagamentos** — parcial/total, distribuição FIFO automática
-- **Relatórios** — exportar CSV, imprimir
-- **Configurações** — backup JSON, resetar dados
-- **Realtime** — atualização automática via Supabase Realtime
-
-## 🛠 Stack
-
-- HTML5 + CSS3 + JavaScript Vanilla
-- Supabase (banco + realtime)
-- Chart.js (gráficos)
-- Vite (dev server)
-
-## 📄 Licença
-
-MIT — uso livre para fins educacionais.
+As fotos de frutas, carnes e pães em `assets/` (frutas, bifes, tbone, baguetes, pao) são ilustrativas, do Unsplash (licença livre para uso comercial). Troque por fotos da loja quando houver.
