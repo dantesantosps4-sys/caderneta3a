@@ -96,7 +96,7 @@ async function liga() {
   const U = Object.fromEntries(['cam', 'hora', 'porta', 'tempo', 'aspecto', 'mouse'].map(n => [n, u(n)]));
   tela.addEventListener('webglcontextlost', () => { desenha = null; quadro.classList.remove('gl'); });
   desenha = (p, t) => {
-    const w = tela.clientWidth, hh = tela.clientHeight, d = Math.min(devicePixelRatio, 1.75), W = w * d | 0, H = hh * d | 0;
+    const w = tela.clientWidth, hh = tela.clientHeight, d = Math.min(devicePixelRatio, 1.5) * nitidez, W = w * d | 0, H = hh * d | 0;
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; gl.viewport(0, 0, W, H); }
     const asp = w / hh, mix = clamp((asp - .6) / .75), A = quadroChave(ALTO, p), L = quadroChave(LARGO, p);
     const [z, x, yf, yt] = A.map((v, i) => v + (L[i] - v) * mix);
@@ -108,6 +108,7 @@ async function liga() {
   desenha(calmo ? .62 : atual, 0); quadro.classList.add('gl');
 }
 
+let nitidez = 1, lentos = 0, ultimo = 0;
 let mx = 0, my = 0, ax = 0, ay = 0, atual = avanco(filme);
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { ax = e.clientX / innerWidth * 2 - 1; ay = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
@@ -138,16 +139,77 @@ let antes = scrollY;
 function laco(ms) {
   const t = ms / 1000;
   if (perto(filme)) {
-    const alvo = avanco(filme); atual += (alvo - atual) * .11; if (Math.abs(alvo - atual) < .0002) atual = alvo;
+    // aparelho mais simples: baixa a resolução do filme em vez de engasgar
+    const dt = ms - ultimo; if (dt > 26 && dt < 200) lentos++; else if (lentos) lentos -= .5;
+    if (lentos > 18 && nitidez > .5) { nitidez *= .8; lentos = 0; }
+    const alvo = avanco(filme); atual += (alvo - atual) * .2; if (Math.abs(alvo - atual) < .0002) atual = alvo;
     mx += (ax - mx) * .05; my += (ay - my) * .05; textos(atual); desenha && desenha(atual, t);
   }
-  if (perto(rios)) { const r = $('.mapa').getBoundingClientRect(); rios.style.setProperty('--r', innerWidth > 820 ? suave(.04, .8, avanco(rios)) : clamp((innerHeight * .8 - r.top) / (r.height * .8))); }
+  if (perto(rios)) { const r = $('.mapa').getBoundingClientRect(); rios.style.setProperty('--r', innerWidth > 820 ? clamp((innerHeight * .55 - rios.getBoundingClientRect().top) / (rios.offsetHeight * .62)) : clamp((innerHeight * .8 - r.top) / (r.height * .8))); }
   if (perto(ench)) onda(t);
+  ultimo = ms;
   if (Math.abs(scrollY - antes) > 8) { topo.classList.toggle('some', scrollY > antes && scrollY > innerHeight * .5); antes = scrollY; }
   requestAnimationFrame(laco);
 }
 if (calmo) agua.style.clipPath = 'none'; else { textos(atual); requestAnimationFrame(laco); }
 liga().catch(e => console.warn('Sem WebGL, fica a foto.', e));
+
+/* ---------- entradas ---------- */
+document.querySelectorAll('h2').forEach(h => {
+  // o título vira palavras que sobem uma a uma
+  h.dataset.l = ''; const t = h.textContent; h.setAttribute('aria-label', t); h.textContent = '';
+  t.split(' ').forEach((p, i) => {
+    const f = document.createElement('span'), d = document.createElement('span');
+    f.className = 'ln'; f.style.cssText = `display:inline-block;vertical-align:top;--i:${i}`; f.setAttribute('aria-hidden', 'true');
+    d.textContent = p; f.append(d); h.append(f, ' ');
+  });
+});
+const olho = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('ve'); olho.unobserve(e.target);
+  if (e.target.matches('.setor')) setTimeout(() => e.target.classList.add('pronto'), 1300);
+}), { threshold: .18 });
+document.querySelectorAll('h2,.setor,.atalhos a').forEach(e => olho.observe(e));
+const bloco = (pai, filhos) => new IntersectionObserver((es, o) => {
+  if (es.some(e => e.isIntersecting)) { document.querySelectorAll(filhos).forEach(e => e.classList.add('ve')); o.disconnect(); }
+}, { threshold: .15 }).observe($(pai));
+bloco('.corrida', '.corrida img'); bloco('.visita', '.cupom');
+
+/* ---------- história ---------- */
+const caps = $('.caps'), cards = [...caps.children], abas = [...document.querySelectorAll('[data-cap]')], [ant, prx] = document.querySelectorAll('[data-ir]');
+let cap = -1, visto = false;
+const fim = () => caps.scrollWidth - caps.clientWidth;
+const px = i => Math.min(cards[i].offsetLeft - cards[0].offsetLeft, fim());
+const vai = i => caps.scrollTo({ left: px(clamp(i, 0, cards.length - 1)), behavior: calmo ? 'auto' : 'smooth' });
+function marca() {
+  const x = caps.scrollLeft; let i = 0;
+  cards.forEach((_, k) => { if (Math.abs(px(k) - x) < Math.abs(px(i) - x)) i = k; });
+  $('.historia').style.setProperty('--h', clamp(1 / 12 + x / Math.max(1, fim()) * 11 / 12));
+  if (visto) cards[i].classList.add('on');
+  if (i === cap) return;
+  cap = i;
+  abas.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  const nav = $('.hist-nav'); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: abas[i].offsetLeft - 20, behavior: 'smooth' });
+  ant.disabled = i === 0; prx.disabled = i === cards.length - 1;
+}
+caps.addEventListener('scroll', marca, { passive: true }); addEventListener('resize', marca);
+abas.forEach((a, i) => { a.onclick = () => vai(i); }); ant.onclick = () => vai(cap - 1); prx.onclick = () => vai(cap + 1);
+caps.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(cap + d); } });
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { visto = true; marca(); o.disconnect(); } }, { threshold: .3 }).observe(caps);
+// arrastar com o mouse (no celular, o dedo já faz isso sozinho)
+let pega = null;
+caps.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button) return;
+  pega = { x: e.clientX, s: caps.scrollLeft, c: cap }; caps.classList.add('pega'); caps.setPointerCapture(e.pointerId);
+});
+caps.addEventListener('pointermove', e => { if (pega) caps.scrollLeft = pega.s - (e.clientX - pega.x) * 1.15; });
+const solta = e => {
+  if (!pega) return;
+  const d = e.clientX - pega.x, c = pega.c; pega = null;
+  vai(Math.abs(d) > 60 ? c - Math.sign(d) : c); setTimeout(() => caps.classList.remove('pega'), 600);
+};
+caps.addEventListener('pointerup', solta); caps.addEventListener('pointercancel', solta);
+marca();
 
 /* ---------- aberto agora? (horário normal, fuso de Fortaleza) ---------- */
 const f = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Fortaleza', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
