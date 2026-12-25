@@ -4,140 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
-<title>SupeRios · Uma enchente de preços baixos em Monsenhor Tabosa</title>
-<meta name="description" content="Supermercado SupeRios: hortifruti, açougue e padaria próprios no Centro de Monsenhor Tabosa, Ceará. Rua Santo Antônio, 846. Loja e delivery todos os dias.">
+<title>Supermercado SupeRios em Monsenhor Tabosa, CE | Uma enchente de preços baixos</title>
+<meta name="description" content="Supermercado de família no Centro de Monsenhor Tabosa, Ceará, desde 2012. Hortifruti, açougue e padaria próprios, delivery pelo WhatsApp. Rua Santo Antônio, 846.">
 <!-- Proposta: fora do Google até o SupeRios aprovar. Remova esta linha no lançamento. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#120d0a">
-<meta property="og:title" content="SupeRios, Monsenhor Tabosa">
-<meta property="og:description" content="Uma enchente de preços baixos. Rua Santo Antônio, 846, Centro.">
+<meta name="theme-color" content="#7d0911">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://superios.vercel.app/">
+<meta property="og:site_name" content="Supermercado SupeRios">
+<meta property="og:title" content="SupeRios: uma enchente de preços baixos em Monsenhor Tabosa">
+<meta property="og:description" content="Hortifruti, açougue e padaria próprios. Rua Santo Antônio, 846, Centro.">
 <meta property="og:image" content="https://superios.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada vermelha e amarela do Supermercado SupeRios">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.png">
-<link rel="preload" href="assets/archivo-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/texto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Supermercado SupeRios", "slogan": "Uma enchente de preços baixos", "foundingDate": "2012-03-13", "url": "https://superios.com.br/", "image": "https://superios.vercel.app/assets/og.jpg", "logo": "https://superios.vercel.app/assets/logo.webp", "telephone": "+55 88 99857-1706", "email": "sr.sac@superios.com.br", "address": {"@type": "PostalAddress", "streetAddress": "Rua Santo Antônio, 846, Centro", "addressLocality": "Monsenhor Tabosa", "addressRegion": "CE", "postalCode": "63780-000", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -4.7912644, "longitude": -40.0621929}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "13:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "15:00", "closes": "18:00"}], "sameAs": ["https://www.instagram.com/supermercadosuperios", "https://facebook.com/superios"]}</script>
 </head>
 <body>
-<a class="pular" href="#rios">Pular para o conteúdo</a>
+<a class="pular" href="#casa">Pular para o conteúdo</a>
 
 <header class="topo">
-  <a href="#inicio" aria-label="SupeRios, início"><img src="assets/logo.webp" width="480" height="132" alt="Supermercado SupeRios"></a>
+  <a class="marca" href="#inicio" aria-label="SupeRios, voltar ao início"><img src="assets/logo.webp" width="480" height="132" alt="Supermercado SupeRios"></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#setores">Setores</a><a href="#historia">História</a><a href="#corrida">Corrida</a><a href="#visita">Endereço e horários</a><a href="https://superios.com.br/encartes">Ofertas</a>
+  </nav>
   <a class="btn" href="https://wa.me/558898571706">Pedir no WhatsApp</a>
 </header>
 
 <main>
-<section class="filme" id="inicio" aria-label="A fachada do SupeRios, do amanhecer à noite">
+<section class="filme" id="inicio" aria-label="Apresentação">
   <div class="quadro">
-    <picture><source media="(max-width:700px)" srcset="assets/fachada-m.webp"><img class="foto" src="assets/fachada.webp" alt="Fachada vermelha e amarela do Supermercado SupeRios, na Rua Santo Antônio, 846"></picture>
+    <picture><source media="(max-width:700px)" srcset="assets/fachada-m.webp"><img class="foto" src="assets/fachada.webp" width="2600" height="1950" fetchpriority="high" alt="Fachada vermelha e amarela do Supermercado SupeRios, na Rua Santo Antônio, 846"></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="sombra"></div>
-    <div class="cena c0"><h1><span class="ln"><span>Uma enchente</span></span> <span class="ln"><span>de preços baixos.</span></span></h1><p>Supermercado SupeRios, no Centro de Monsenhor Tabosa.</p></div>
-    <div class="cena c1"><p class="fala">Tem gente que vem pelo pão.</p><p>Padaria própria, e hortifruti e açougue repostos todo dia.</p></div>
-    <div class="cena c2"><p class="fala">Tem gente que passa na volta do trabalho.</p><p>E é chamada pelo nome.</p></div>
-    <div class="cena c3"><p class="fala">Até as nove, a luz está acesa.</p><p>De segunda a sábado. Pode entrar.</p></div>
+    <div class="cena c0">
+      <h1><span class="ln"><span>Uma enchente</span></span> <span class="ln"><span>de preços baixos.</span></span></h1>
+      <div class="c0-pe"><p>O supermercado de família do Centro de Monsenhor Tabosa.</p>
+      <div class="botoes"><a class="btn amar" href="https://wa.me/558898571706">Pedir no WhatsApp</a><a class="btn vazio" href="https://superios.com.br/encartes">Ver ofertas</a></div></div>
+    </div>
+    <div class="cena c1"><p class="fala">Até as nove, a luz está acesa.</p><p>De segunda a sábado. No domingo, até as seis.</p></div>
     <div class="relogio" aria-hidden="true"><b>07:00</b><i><s></s></i></div>
   </div>
 </section>
 
-<section class="rios" id="rios">
-  <div class="rios-fixo">
-    <div class="rios-texto">
-      <h2>O nome vem da água.</h2>
-      <p>Dois rios nascem em Monsenhor Tabosa. O <b>Acaraú</b> sobe até o mar. O <b>Quixeramobim</b> desce para o Sertão Central.</p>
-      <p>Nascem pequenos e, no caminho, viram essenciais para muita gente. Foi daí que um mercadinho de bairro tirou o nome dele.</p>
-    </div>
-    <svg class="mapa" viewBox="-10 5 740 880" role="img" aria-label="Mapa ilustrativo do Ceará com os rios Acaraú e Quixeramobim saindo de Monsenhor Tabosa">
-      <path class="ce" d="M12.2 146.9L16.1 146.2L18.1 153.5L24.5 149.7L28.2 149.7L28.8 165.5L31.5 166.7L28.1 168.5L26.1 176.6L21.7 177.3L20.6 179.6L24.8 182.2L27.0 187.9L25.3 196.9L41.9 202.5L38.6 205.2L39.3 212.0L31.9 220.2L35.7 220.1L44.8 238.6L40.1 246.4L41.8 250.5L38.9 253.6L50.3 250.8L52.5 253.2L61.9 254.7L57.1 267.9L61.1 274.4L65.5 275.3L58.3 285.4L60.8 300.9L54.4 309.0L49.5 330.5L44.6 338.8L41.2 339.2L44.6 340.6L43.3 347.1L52.3 354.7L39.9 369.1L46.7 372.3L41.3 379.6L40.0 387.0L43.5 390.6L42.4 392.9L44.6 398.2L47.4 399.9L48.2 398.0L49.8 398.5L55.9 406.8L57.9 405.5L60.4 409.2L58.9 415.8L64.5 416.5L67.0 422.4L71.4 424.5L74.6 422.6L82.8 432.6L85.7 432.0L91.9 436.3L90.9 440.2L92.5 444.2L89.2 446.5L94.1 450.7L91.7 455.5L94.1 458.3L90.2 466.6L94.2 473.2L89.0 475.8L93.4 482.2L90.2 492.2L95.8 506.5L94.2 513.0L89.8 515.7L93.8 524.3L96.4 552.2L99.2 554.8L100.2 562.7L94.8 575.1L100.3 577.1L104.7 589.6L103.6 603.9L114.9 618.7L115.0 624.3L111.2 630.9L113.5 651.0L121.2 659.4L124.5 666.9L122.8 672.9L125.1 675.4L135.8 676.5L143.7 682.6L163.7 685.2L170.9 698.1L177.8 695.5L180.7 696.5L171.2 706.8L171.2 726.9L175.0 728.9L169.8 730.6L171.6 733.4L161.6 747.0L162.5 749.3L157.8 766.4L158.1 775.9L156.2 779.0L170.6 786.7L177.0 786.9L182.2 784.9L189.1 776.5L197.9 776.2L208.7 785.3L226.0 789.3L239.9 787.9L262.7 780.1L281.4 780.3L287.0 782.0L295.5 787.6L299.4 796.1L308.5 796.8L312.7 805.4L319.7 802.2L326.7 803.8L327.2 808.2L322.4 814.1L324.5 820.1L330.4 819.8L332.9 824.7L339.8 825.9L351.1 834.5L356.7 833.6L360.0 837.4L359.6 840.8L366.7 838.3L378.3 843.7L383.9 852.1L385.1 865.2L391.4 859.1L395.8 859.9L397.4 857.9L399.8 862.4L405.9 863.2L405.6 860.8L409.6 855.2L409.7 849.4L413.4 849.4L413.5 847.1L419.0 847.6L421.0 841.8L427.5 843.1L429.6 839.6L428.8 834.4L433.5 835.4L437.8 833.0L441.2 833.7L442.0 829.6L445.6 827.5L446.2 821.9L455.1 818.5L455.3 811.6L459.1 805.4L456.6 802.0L463.5 801.2L463.1 799.1L466.4 797.6L466.5 794.6L464.7 793.8L474.5 775.0L471.7 767.0L464.8 767.4L461.5 764.8L460.0 758.6L449.9 758.4L451.6 748.9L455.0 742.8L451.6 738.7L452.8 735.6L437.6 726.9L441.2 723.9L437.5 719.9L439.2 718.3L437.7 713.5L451.9 705.9L453.1 700.5L458.2 696.8L457.8 694.7L461.1 695.1L461.8 693.3L455.6 689.6L452.3 679.6L456.6 674.0L454.9 669.9L459.3 664.7L457.1 661.0L462.9 652.7L461.4 652.5L462.0 650.1L467.9 644.5L471.3 637.2L477.1 633.4L475.3 630.9L468.5 632.7L463.6 630.5L470.0 624.7L467.0 621.0L469.4 616.4L467.3 612.7L475.5 606.3L476.8 603.7L475.6 598.9L479.8 598.6L484.2 592.6L486.1 586.0L489.5 583.5L488.4 581.6L492.1 578.7L498.7 576.4L501.4 582.1L504.4 580.9L504.5 578.8L511.4 581.8L518.5 576.6L520.9 567.9L533.8 559.3L533.8 556.4L540.5 549.0L541.7 539.6L552.6 525.3L545.9 524.7L546.9 515.1L554.5 509.9L561.6 496.9L568.3 493.5L570.8 488.5L575.7 488.0L578.2 479.0L582.3 473.1L582.8 465.1L594.7 455.2L593.6 441.8L597.6 430.3L604.0 419.3L611.6 416.7L617.5 396.2L679.5 381.0L707.4 362.1L701.6 348.5L690.7 335.0L682.1 328.7L661.4 323.4L649.8 317.0L637.9 315.7L631.5 308.9L626.9 297.8L618.2 287.7L609.2 282.0L596.5 278.1L570.0 255.7L539.4 217.0L526.1 208.2L513.8 184.1L504.7 174.4L448.3 144.0L374.8 95.4L358.3 87.3L343.1 82.5L316.9 64.2L296.0 55.6L260.0 33.1L210.8 25.4L177.6 25.7L159.7 21.3L145.4 24.4L134.0 31.3L91.6 32.3L71.4 38.6L26.0 37.9L28.6 80.7L36.7 83.4L40.3 92.3L38.2 96.0L39.1 102.0L34.4 104.3L29.0 111.1L28.4 116.8L12.2 146.9Z"/>
-      <path class="rio" pathLength="1" d="M228.0 376.0L218.4 390.2L202.6 392.6L189.1 380.9L179.1 378.8L173.2 372.4L166.6 363.6L160.2 362.3L146.9 341.5L146.9 328.9L151.3 318.3L151.5 309.5L157.4 300.4L168.7 287.1L168.9 274.0L171.3 261.7L170.6 253.7L175.9 230.8L177.8 210.9L186.5 197.8L192.2 183.0L199.1 170.8L207.0 156.3L213.1 142.9L218.4 122.4L217.8 94.1L220.8 102.2L219.6 111.0L218.4 122.4L219.1 101.6L216.3 94.7L214.0 75.6L217.4 68.7L215.1 77.7L220.2 69.1L216.8 66.7L217.2 62.4"/><path class="rio" pathLength="1" d="M228.0 376.0L236.8 384.0L248.0 387.2L259.2 396.8L272.0 400.0L284.8 411.2L300.8 416.0L310.4 424.0L319.2 427.4L318.4 429.9L321.6 431.2L320.3 433.9L331.2 436.8L342.4 439.7L351.7 439.8L360.6 440.4L368.0 444.8L375.7 447.4L384.0 452.8L391.4 455.0L412.8 457.6"/>
-      <path class="corrente" d="M228.0 376.0L218.4 390.2L202.6 392.6L189.1 380.9L179.1 378.8L173.2 372.4L166.6 363.6L160.2 362.3L146.9 341.5L146.9 328.9L151.3 318.3L151.5 309.5L157.4 300.4L168.7 287.1L168.9 274.0L171.3 261.7L170.6 253.7L175.9 230.8L177.8 210.9L186.5 197.8L192.2 183.0L199.1 170.8L207.0 156.3L213.1 142.9L218.4 122.4L217.8 94.1L220.8 102.2L219.6 111.0L218.4 122.4L219.1 101.6L216.3 94.7L214.0 75.6L217.4 68.7L215.1 77.7L220.2 69.1L216.8 66.7L217.2 62.4"/><path class="corrente" d="M228.0 376.0L236.8 384.0L248.0 387.2L259.2 396.8L272.0 400.0L284.8 411.2L300.8 416.0L310.4 424.0L319.2 427.4L318.4 429.9L321.6 431.2L320.3 433.9L331.2 436.8L342.4 439.7L351.7 439.8L360.6 440.4L368.0 444.8L375.7 447.4L384.0 452.8L391.4 455.0L412.8 457.6"/><circle class="pulso" cx="228" cy="376" r="13"/><circle class="fonte" cx="228" cy="376" r="13"/>
-      <g class="rot"><text x="214" y="428" text-anchor="end">Monsenhor</text><text x="214" y="454" text-anchor="end">Tabosa</text>
-      <text class="it" x="245" y="190">Acaraú</text><text class="it" x="330" y="412">Quixeramobim</text></g>
-      <text class="osm" x="725" y="878" text-anchor="end">Mapa ilustrativo. Dados © OpenStreetMap</text>
-    </svg>
+<section class="casa" id="casa" aria-labelledby="t-casa">
+  <div class="grade">
+    <h2 id="t-casa">Três setores próprios e um balcão que sabe o seu nome.</h2>
+    <p class="lead">O SupeRios está no mesmo endereço do Centro desde 2012. Hortifruti, açougue e padaria são da casa, sem depender de terceiros.</p>
+    <dl class="servico">
+      <div><dt>Hoje</dt><dd class="agora">Seg a sáb, 7h às 21h</dd></div>
+      <div><dt>Delivery</dt><dd>Seg a sáb, 8h às 20h. Domingo, 8h às 17h.</dd></div>
+      <div><dt>Endereço</dt><dd><a href="#visita">Rua Santo Antônio, 846, Centro</a></dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="enchente" aria-label="Uma enchente de preços baixos">
-  <div class="ench-fixo">
-    <p class="ench-t" aria-hidden="true"><span>Uma</span> <span>enchente</span> <span>de preços</span> <span>baixos</span></p>
-    <div class="agua" aria-hidden="true"><p class="ench-t"><span>Uma</span> <span>enchente</span> <span>de preços</span> <span>baixos</span></p></div>
-  </div>
-</section>
-
-<section class="porque">
-  <p>Sozinho, um mercado de bairro negocia como mercado pequeno. O SupeRios compra junto com a <b>Rede Uniforça</b>, ao lado de dezenas de supermercados independentes do Nordeste. O desconto desce direto para a gôndola.</p>
-</section>
-
-<section class="setores" aria-label="Setores próprios">
-  <article class="setor horti">
-    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<section class="setores" id="setores" aria-label="Setores próprios">
+  <article class="setor horti"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <circle cx="300" cy="-40" r="520" fill="#0e4a23"/><circle cx="300" cy="-40" r="492" fill="#d9e8a4"/><circle cx="300" cy="-40" r="468" fill="#e8202a"/>
       <g fill="#1b0c08"><ellipse cx="658" cy="150" rx="9" ry="17" transform="rotate(-62 658 150)"/><ellipse cx="608" cy="222" rx="9" ry="17" transform="rotate(-50 608 222)"/><ellipse cx="545" cy="283" rx="9" ry="17" transform="rotate(-37 545 283)"/><ellipse cx="470" cy="328" rx="9" ry="17" transform="rotate(-25 470 328)"/><ellipse cx="387" cy="356" rx="9" ry="17" transform="rotate(-12 387 356)"/><ellipse cx="300" cy="365" rx="9" ry="17" transform="rotate(0 300 365)"/><ellipse cx="213" cy="356" rx="9" ry="17" transform="rotate(12 213 356)"/><ellipse cx="130" cy="328" rx="9" ry="17" transform="rotate(25 130 328)"/><ellipse cx="55" cy="283" rx="9" ry="17" transform="rotate(37 55 283)"/><ellipse cx="-8" cy="222" rx="9" ry="17" transform="rotate(50 -8 222)"/><ellipse cx="-58" cy="150" rx="9" ry="17" transform="rotate(62 -58 150)"/><ellipse cx="543" cy="136" rx="9" ry="17" transform="rotate(-54 543 136)"/><ellipse cx="477" cy="202" rx="9" ry="17" transform="rotate(-36 477 202)"/><ellipse cx="395" cy="244" rx="9" ry="17" transform="rotate(-19 395 244)"/><ellipse cx="304" cy="260" rx="9" ry="17" transform="rotate(-1 304 260)"/><ellipse cx="213" cy="247" rx="9" ry="17" transform="rotate(17 213 247)"/><ellipse cx="130" cy="207" rx="9" ry="17" transform="rotate(35 130 207)"/><ellipse cx="63" cy="143" rx="9" ry="17" transform="rotate(52 63 143)"/><ellipse cx="18" cy="63" rx="9" ry="17" transform="rotate(70 18 63)"/><ellipse cx="472" cy="52" rx="9" ry="17" transform="rotate(-62 472 52)"/><ellipse cx="400" cy="127" rx="9" ry="17" transform="rotate(-31 400 127)"/><ellipse cx="300" cy="155" rx="9" ry="17" transform="rotate(0 300 155)"/><ellipse cx="200" cy="127" rx="9" ry="17" transform="rotate(31 200 127)"/><ellipse cx="128" cy="52" rx="9" ry="17" transform="rotate(62 128 52)"/></g></svg>
-    <div><h3>Hortifruti</h3><p>Reposto todo dia, sem depender de terceiros.</p></div>
-  </article>
-  <article class="setor acou">
-    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <div><h3>Hortifruti</h3><p>Reposição diária. O que está na banca é fresco, todo dia.</p></div></article>
+  <article class="setor acou"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <path d="M-60-60H680V330C610 480 470 400 380 500S120 610-60 470Z" fill="#fbe3c8"/><path d="M-60-60H680V285C600 430 460 350 360 452S110 560-60 420Z" fill="#a80f1c"/>
       <g fill="none" stroke="#f3b9a6" stroke-linecap="round" stroke-width="9"><path d="M40 60C120 90 130 160 220 170S330 240 420 220"/><path d="M130 165C120 230 60 250 50 330"/><path d="M300 200C290 280 220 300 210 390"/><path d="M400 40C420 100 500 110 540 180" stroke-width="13"/><path d="M455 110C440 160 470 210 440 270" stroke-width="6"/><path d="M230 40C250 70 300 70 320 110" stroke-width="6"/><path d="M120 420C150 400 160 370 200 350" stroke-width="5"/></g>
       <circle cx="505" cy="235" r="46" fill="#fbe3c8"/><circle cx="505" cy="235" r="24" fill="#d98d74"/></svg>
-    <div><h3>Açougue</h3><p>Próprio também: a carne não passa por terceiros antes do balcão.</p></div>
-  </article>
-  <article class="setor pada">
-    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <div><h3>Açougue</h3><p>Operação própria: quem cuida da carne é a gente da casa.</p></div></article>
+  <article class="setor pada"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <g id="pao"><rect x="-90" y="20" width="560" height="190" rx="95" transform="rotate(-14 190 115)" fill="#c46a17"/><rect x="-78" y="26" width="530" height="150" rx="75" transform="rotate(-14 190 115)" fill="#e59a35"/><path d="M-10 150C110 60 250 60 380 45C280 110 130 120-10 150Z" fill="#fce3ad"/></g>
       <use href="#pao" x="210" y="165"/><use href="#pao" x="-60" y="330"/></svg>
-    <div><h3>Padaria</h3><p>Pão feito aqui dentro. O caminho até a sua mesa é curto.</p></div>
-  </article>
+    <div><h3>Padaria</h3><p>O pão é feito aqui mesmo, dentro da loja.</p></div></article>
 </section>
 
-<section class="historia" id="historia" aria-label="A história do SupeRios">
-  <div class="hist-topo"><h2>Antes do SupeRios, teve o São Joaquim.</h2>
-    <div class="setas"><button type="button" data-ir="-1" aria-label="Capítulo anterior">←</button><button type="button" data-ir="1" aria-label="Próximo capítulo">→</button></div></div>
-  <div class="hist-nav" role="group" aria-label="Capítulos"><button type="button" data-cap="0">A família</button><button type="button" data-cap="1">As ideias</button><button type="button" data-cap="2">São Joaquim</button><button type="button" data-cap="3">2012</button><button type="button" data-cap="4">O nome</button><button type="button" data-cap="5">Hoje</button><svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0"/><path class="leito" pathLength="1" d="M0 12q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0q25 14 50 0q25 -14 50 0"/></svg></div>
-  <ol class="caps" tabindex="0" aria-label="Capítulos da história, role para o lado">
-      <li class="cap "><div class="cap-arte" aria-hidden="true"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice"><rect width="600" height="460" fill="#ffb60a"/><path d="M0 300H600V460H0Z" fill="#7a3a10"/><g class="raizes" fill="none" stroke="#ffd98a" stroke-width="11" stroke-linecap="round"><path pathLength="1" d="M300 296C296 340 220 340 170 420"/><path pathLength="1" d="M300 296C304 345 390 335 440 425"/><path pathLength="1" d="M300 296C300 350 310 380 296 446"/><path pathLength="1" d="M236 350C190 350 130 340 80 372"/><path pathLength="1" d="M368 350C420 345 470 345 530 380"/></g><path d="M278 300C288 240 284 200 276 150H326C316 200 314 240 324 300Z" fill="#4b2208"/><g class="copa"><g fill="#0e4a23"><circle cx="300" cy="92" r="82"/><circle cx="214" cy="128" r="66"/><circle cx="388" cy="126" r="70"/></g><g fill="#e8202a"><circle cx="250" cy="90" r="13"/><circle cx="330" cy="62" r="13"/><circle cx="378" cy="130" r="13"/><circle cx="208" cy="146" r="13"/><circle cx="304" cy="134" r="13"/></g></g></svg></div><div class="cap-txt"><h3>A raiz é de família</h3><p>Antes de qualquer loja, já havia o costume de empreender. Ele veio do avô, Joaquim Cursino, e seguiu com o pai, Moacir Cursino.</p><p>Foi nesse chão que cresceu um jovem de Monsenhor Tabosa com vontade de ser alguém na vida. Não por vaidade: ele queria construir algo que ficasse.</p></div></li>
-      <li class="cap "><div class="cap-arte" aria-hidden="true"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice"><rect width="600" height="460" fill="#d3101c"/><g class="ideia i1"><rect x="62" y="96" width="126" height="236" rx="20" fill="#120d0a"/><rect x="74" y="118" width="102" height="176" fill="#ffd98a"/><circle cx="125" cy="313" r="9" fill="#fff"/></g><g class="ideia i2"><rect x="414" y="100" width="116" height="232" rx="10" fill="#fff"/><rect x="430" y="118" width="84" height="58" fill="#120d0a"/><path d="M530 170h22v110a16 16 0 0 1-32 0" fill="none" stroke="#120d0a" stroke-width="10"/></g><g class="risco" stroke="#ffb60a" stroke-width="16" stroke-linecap="round"><path pathLength="1" d="M52 326L200 104"/><path pathLength="1" d="M404 326L548 104"/></g><g class="balcao"><rect x="0" y="372" width="600" height="88" fill="#7a3a10"/><rect x="0" y="360" width="600" height="20" fill="#e59a35"/><path d="M232 360L250 296H350L368 360Z" fill="#ffb60a"/><circle cx="300" cy="328" r="22" fill="#fff"/><path class="ponteiro" d="M300 330V312" stroke="#d3101c" stroke-width="5" stroke-linecap="round"/><rect x="292" y="270" width="16" height="28" fill="#120d0a"/><path d="M222 256H378L362 276H238Z" fill="#120d0a"/><circle cx="276" cy="238" r="20" fill="#0e4a23"/><circle cx="318" cy="236" r="22" fill="#e59a35"/></g></svg></div><div class="cap-txt"><h3>Quase foi outra coisa</h3><p>Tobias Melo pensou em abrir loja de celular. Pensou em posto de combustível. Teve outras ideias também.</p><p>Ficou com o comércio de bairro. No contato direto com o cliente estava o que ele queria repetir todos os dias.</p></div></li>
-      <li class="cap "><div class="cap-arte" aria-hidden="true"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice"><rect width="600" height="460" fill="#f7a50a"/><rect y="404" width="600" height="56" fill="#8a3b0c"/><rect x="88" y="70" width="426" height="336" fill="#fff4d6"/><rect x="104" y="84" width="394" height="56" fill="#7d0911"/><text x="301" y="126" text-anchor="middle" font-family="Yellowtail" font-size="44" fill="#fff">São Joaquim</text><rect x="130" y="240" width="190" height="112" fill="#120d0a"/><g fill="#e59a35"><rect x="142" y="310" width="50" height="42"/><rect x="258" y="310" width="50" height="42"/></g><g fill="#e8202a"><circle cx="210" cy="338" r="14"/><circle cx="238" cy="338" r="14"/><circle cx="224" cy="316" r="14"/></g><rect x="370" y="240" width="104" height="166" fill="#120d0a"/><rect class="porta" x="370" y="240" width="104" height="166" fill="#b9732c"/><g class="toldo"><path d="M70 150h66v52a33 33 0 0 1-66 0Z" fill="#d3101c"/><path d="M136 150h66v52a33 33 0 0 1-66 0Z" fill="#fff"/><path d="M202 150h66v52a33 33 0 0 1-66 0Z" fill="#d3101c"/><path d="M268 150h66v52a33 33 0 0 1-66 0Z" fill="#fff"/><path d="M334 150h66v52a33 33 0 0 1-66 0Z" fill="#d3101c"/><path d="M400 150h66v52a33 33 0 0 1-66 0Z" fill="#fff"/><path d="M466 150h66v52a33 33 0 0 1-66 0Z" fill="#d3101c"/></g></svg></div><div class="cap-txt"><h3>O mercadinho São Joaquim</h3><p>O primeiro passo foi pequeno, com o apoio da esposa e da família: um mercadinho batizado de São Joaquim, em homenagem ao avô.</p><p>Era voltado às licitações e ao fornecimento para escolas. Cresceu com o esforço de quem não tinha atalho.</p></div></li>
-      <li class="cap com-foto"><div class="cap-arte" aria-hidden="true"><img src="assets/fachada-m.webp" alt="" loading="lazy"><b class="data">13.03.2012</b></div><div class="cap-txt"><h3>O dia do salto</h3><p>Em 13 de março de 2012 abriram as portas de uma loja maior e mais estruturada, na Rua Santo Antônio, 846.</p><p>É o mesmo endereço até hoje, no Centro da cidade.</p></div></li>
-      <li class="cap "><div class="cap-arte" aria-hidden="true"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice"><rect width="600" height="460" fill="#fff4d6"/><g fill="#120d0a30"><rect x="60" y="62" width="190" height="34"/><rect x="330" y="100" width="200" height="34"/><rect x="110" y="150" width="196" height="34"/></g><g class="risco" stroke="#d3101c" stroke-width="9" stroke-linecap="round"><path pathLength="1" d="M48 88L262 70"/><path pathLength="1" d="M318 126L542 108"/><path pathLength="1" d="M98 176L318 158"/></g><path class="corre" d="M-40 300C60 250 140 350 240 300S420 250 640 300V480H-40Z" fill="#d3101c"/><image class="marca" href="assets/logo.webp" x="60" y="236" width="480" height="132"/></svg></div><div class="cap-txt"><h3>Faltava o nome</h3><p>A loja nova pedia um nome que fosse também um pedaço de Monsenhor Tabosa. Vários foram testados e descartados.</p><p>Até surgir SupeRios, em homenagem às nascentes do Acaraú e do Quixeramobim, que levam água para boa parte do Ceará. Rio nasce pequeno. O mercado também.</p></div></li>
-      <li class="cap com-foto"><div class="cap-arte" aria-hidden="true"><img src="assets/noite.webp" alt="" loading="lazy"></div><div class="cap-txt"><h3>Catorze anos depois</h3><p>Hortifruti, açougue e padaria são próprios. A gestão continua familiar, e a loja faz parte da Rede Uniforça para comprar melhor.</p><p>E o SupeRios já levou a cidade para a rua, na primeira corrida com o nome dele.</p></div></li>
-  </ol>
-  <blockquote>“Preço justo, atendimento próximo e orgulho de ser feito por gente daqui, para gente daqui.”</blockquote>
+<section class="historia" id="historia" aria-labelledby="t-hist">
+  <header class="abertura">
+    <h2 id="t-hist">Antes do SupeRios, teve o São Joaquim.</h2>
+    <p class="lead">A história de um mercadinho com nome de avô que cresceu até ganhar nome de rio.</p>
+  </header>
+  <div class="materia">
+    <nav class="indice" aria-label="Capítulos da história">
+      <a href="#familia">A família</a><a href="#ideias">As ideias</a><a href="#sao-joaquim">São Joaquim</a><a href="#loja">13 de março de 2012</a><a href="#nome">O nome</a><a href="#hoje">Hoje</a>
+    </nav>
+    <div class="leito" aria-hidden="true"><svg><path/></svg></div>
+
+    <article class="cap" id="familia">
+      <div class="txt"><h3>A raiz é de família</h3>
+        <p class="capitular">Antes de qualquer loja, já havia o costume de empreender. Ele veio do avô, Joaquim Cursino, e seguiu com o pai, Moacir Cursino.</p>
+        <p>Foi nesse chão que cresceu um jovem de Monsenhor Tabosa com vontade de ser alguém na vida. Não por vaidade: ele queria construir algo que ficasse.</p></div>
+      <ol class="linhagem"><li>Joaquim Cursino<small>o avô</small></li><li>Moacir Cursino<small>o pai</small></li><li>Tobias Melo<small>o fundador</small></li></ol>
+    </article>
+
+    <article class="cap" id="ideias">
+      <div class="txt"><h3>Quase foi outra coisa</h3>
+        <p>Tobias Melo pensou em abrir loja de celulares. Pensou em posto de combustível. Teve outras ideias também.</p>
+        <p>Ficou com o comércio de bairro. No contato direto com o cliente estava o que ele queria repetir todos os dias.</p></div>
+      <ul class="riscos" aria-label="As ideias que ele teve"><li><s>loja de celulares</s></li><li><s>posto de combustível</s></li><li><strong>comércio de bairro</strong></li></ul>
+    </article>
+
+    <article class="cap" id="sao-joaquim">
+      <div class="txt"><h3>O primeiro passo foi pequeno</h3>
+        <p>Com o apoio da esposa e da família, nasceu um mercadinho batizado de São Joaquim, em homenagem ao avô.</p>
+        <p>Era voltado às licitações e ao fornecimento para escolas. Cresceu com o esforço de quem não tinha atalho.</p></div>
+      <p class="placa" aria-hidden="true"><small>Mercadinho</small>São Joaquim</p>
+    </article>
+
+    <article class="cap larga" id="loja">
+      <h3><time datetime="2012-03-13"><span>13.03</span><span>2012</span></time></h3>
+      <div class="txt"><p>O dia do salto. A família abre as portas de uma loja maior e mais estruturada, na Rua Santo Antônio, 846. É o mesmo endereço até hoje.</p></div>
+      <figure><img src="assets/loja.webp" srcset="assets/loja-m.webp 900w, assets/loja.webp 1800w" sizes="(max-width:760px) 100vw, 75vw" width="1800" height="865" loading="lazy" alt="Loja do SupeRios vista da rua, com carrinhos vermelhos na calçada"><figcaption>A loja da Rua Santo Antônio, em foto recente.</figcaption></figure>
+    </article>
+
+    <article class="cap" id="nome">
+      <div class="txt"><h3>Faltava o nome</h3>
+        <p>A loja nova pedia um nome que fosse também um pedaço de Monsenhor Tabosa. Vários foram testados e descartados.</p>
+        <p>Até surgir SupeRios, em homenagem às nascentes de dois grandes rios, o Acaraú e o Quixeramobim, que levam água para boa parte do Ceará. Os dois nascem pequenos, aqui.</p></div>
+      <svg class="mapa" viewBox="-10 5 740 880" role="img" aria-label="Mapa ilustrativo do Ceará com os rios Acaraú e Quixeramobim saindo de Monsenhor Tabosa">
+        <path class="ce" d="M12.2 146.9L16.1 146.2L18.1 153.5L24.5 149.7L28.2 149.7L28.8 165.5L31.5 166.7L28.1 168.5L26.1 176.6L21.7 177.3L20.6 179.6L24.8 182.2L27.0 187.9L25.3 196.9L41.9 202.5L38.6 205.2L39.3 212.0L31.9 220.2L35.7 220.1L44.8 238.6L40.1 246.4L41.8 250.5L38.9 253.6L50.3 250.8L52.5 253.2L61.9 254.7L57.1 267.9L61.1 274.4L65.5 275.3L58.3 285.4L60.8 300.9L54.4 309.0L49.5 330.5L44.6 338.8L41.2 339.2L44.6 340.6L43.3 347.1L52.3 354.7L39.9 369.1L46.7 372.3L41.3 379.6L40.0 387.0L43.5 390.6L42.4 392.9L44.6 398.2L47.4 399.9L48.2 398.0L49.8 398.5L55.9 406.8L57.9 405.5L60.4 409.2L58.9 415.8L64.5 416.5L67.0 422.4L71.4 424.5L74.6 422.6L82.8 432.6L85.7 432.0L91.9 436.3L90.9 440.2L92.5 444.2L89.2 446.5L94.1 450.7L91.7 455.5L94.1 458.3L90.2 466.6L94.2 473.2L89.0 475.8L93.4 482.2L90.2 492.2L95.8 506.5L94.2 513.0L89.8 515.7L93.8 524.3L96.4 552.2L99.2 554.8L100.2 562.7L94.8 575.1L100.3 577.1L104.7 589.6L103.6 603.9L114.9 618.7L115.0 624.3L111.2 630.9L113.5 651.0L121.2 659.4L124.5 666.9L122.8 672.9L125.1 675.4L135.8 676.5L143.7 682.6L163.7 685.2L170.9 698.1L177.8 695.5L180.7 696.5L171.2 706.8L171.2 726.9L175.0 728.9L169.8 730.6L171.6 733.4L161.6 747.0L162.5 749.3L157.8 766.4L158.1 775.9L156.2 779.0L170.6 786.7L177.0 786.9L182.2 784.9L189.1 776.5L197.9 776.2L208.7 785.3L226.0 789.3L239.9 787.9L262.7 780.1L281.4 780.3L287.0 782.0L295.5 787.6L299.4 796.1L308.5 796.8L312.7 805.4L319.7 802.2L326.7 803.8L327.2 808.2L322.4 814.1L324.5 820.1L330.4 819.8L332.9 824.7L339.8 825.9L351.1 834.5L356.7 833.6L360.0 837.4L359.6 840.8L366.7 838.3L378.3 843.7L383.9 852.1L385.1 865.2L391.4 859.1L395.8 859.9L397.4 857.9L399.8 862.4L405.9 863.2L405.6 860.8L409.6 855.2L409.7 849.4L413.4 849.4L413.5 847.1L419.0 847.6L421.0 841.8L427.5 843.1L429.6 839.6L428.8 834.4L433.5 835.4L437.8 833.0L441.2 833.7L442.0 829.6L445.6 827.5L446.2 821.9L455.1 818.5L455.3 811.6L459.1 805.4L456.6 802.0L463.5 801.2L463.1 799.1L466.4 797.6L466.5 794.6L464.7 793.8L474.5 775.0L471.7 767.0L464.8 767.4L461.5 764.8L460.0 758.6L449.9 758.4L451.6 748.9L455.0 742.8L451.6 738.7L452.8 735.6L437.6 726.9L441.2 723.9L437.5 719.9L439.2 718.3L437.7 713.5L451.9 705.9L453.1 700.5L458.2 696.8L457.8 694.7L461.1 695.1L461.8 693.3L455.6 689.6L452.3 679.6L456.6 674.0L454.9 669.9L459.3 664.7L457.1 661.0L462.9 652.7L461.4 652.5L462.0 650.1L467.9 644.5L471.3 637.2L477.1 633.4L475.3 630.9L468.5 632.7L463.6 630.5L470.0 624.7L467.0 621.0L469.4 616.4L467.3 612.7L475.5 606.3L476.8 603.7L475.6 598.9L479.8 598.6L484.2 592.6L486.1 586.0L489.5 583.5L488.4 581.6L492.1 578.7L498.7 576.4L501.4 582.1L504.4 580.9L504.5 578.8L511.4 581.8L518.5 576.6L520.9 567.9L533.8 559.3L533.8 556.4L540.5 549.0L541.7 539.6L552.6 525.3L545.9 524.7L546.9 515.1L554.5 509.9L561.6 496.9L568.3 493.5L570.8 488.5L575.7 488.0L578.2 479.0L582.3 473.1L582.8 465.1L594.7 455.2L593.6 441.8L597.6 430.3L604.0 419.3L611.6 416.7L617.5 396.2L679.5 381.0L707.4 362.1L701.6 348.5L690.7 335.0L682.1 328.7L661.4 323.4L649.8 317.0L637.9 315.7L631.5 308.9L626.9 297.8L618.2 287.7L609.2 282.0L596.5 278.1L570.0 255.7L539.4 217.0L526.1 208.2L513.8 184.1L504.7 174.4L448.3 144.0L374.8 95.4L358.3 87.3L343.1 82.5L316.9 64.2L296.0 55.6L260.0 33.1L210.8 25.4L177.6 25.7L159.7 21.3L145.4 24.4L134.0 31.3L91.6 32.3L71.4 38.6L26.0 37.9L28.6 80.7L36.7 83.4L40.3 92.3L38.2 96.0L39.1 102.0L34.4 104.3L29.0 111.1L28.4 116.8L12.2 146.9Z"/>
+        <path class="rio" pathLength="1" d="M228.0 376.0L218.4 390.2L202.6 392.6L189.1 380.9L179.1 378.8L173.2 372.4L166.6 363.6L160.2 362.3L146.9 341.5L146.9 328.9L151.3 318.3L151.5 309.5L157.4 300.4L168.7 287.1L168.9 274.0L171.3 261.7L170.6 253.7L175.9 230.8L177.8 210.9L186.5 197.8L192.2 183.0L199.1 170.8L207.0 156.3L213.1 142.9L218.4 122.4L217.8 94.1L220.8 102.2L219.6 111.0L218.4 122.4L219.1 101.6L216.3 94.7L214.0 75.6L217.4 68.7L215.1 77.7L220.2 69.1L216.8 66.7L217.2 62.4"/><path class="rio" pathLength="1" d="M228.0 376.0L236.8 384.0L248.0 387.2L259.2 396.8L272.0 400.0L284.8 411.2L300.8 416.0L310.4 424.0L319.2 427.4L318.4 429.9L321.6 431.2L320.3 433.9L331.2 436.8L342.4 439.7L351.7 439.8L360.6 440.4L368.0 444.8L375.7 447.4L384.0 452.8L391.4 455.0L412.8 457.6"/>
+        <circle class="fonte" cx="228" cy="376" r="13"/>
+        <g class="rot"><text x="214" y="432" text-anchor="end">Monsenhor</text><text x="214" y="462" text-anchor="end">Tabosa</text><text class="it" x="245" y="190">Acaraú</text><text class="it" x="330" y="408">Quixeramobim</text></g>
+        <text class="osm" x="725" y="880" text-anchor="end">Mapa ilustrativo. Dados © OpenStreetMap</text>
+      </svg>
+    </article>
+
+    <article class="cap" id="hoje">
+      <div class="txt"><h3>Catorze anos depois</h3>
+        <p>Hortifruti, açougue, padaria e delivery. A gestão continua familiar, na mesma rua.</p>
+        <p>Para comprar melhor, o SupeRios faz parte da Rede Uniforça. E já levou a cidade para a rua, na primeira corrida com o nome dele.</p></div>
+      <figure class="noite"><img src="assets/placa.webp" width="990" height="650" loading="lazy" alt="Placa do SupeRios acesa à noite"><figcaption>A placa acesa na noite da corrida.</figcaption></figure>
+    </article>
+
+    <blockquote class="cap">“Preço justo, atendimento próximo e orgulho de ser feito por gente daqui, para gente daqui.”</blockquote>
+  </div>
 </section>
 
-<section class="corrida">
-  <div class="corrida-txt"><h2>A cidade correu junto.</h2><p>1ª Corrida SupeRios: 5 km por Monsenhor Tabosa, com pódio, troféu e medalha.</p><a class="btn claro" href="https://www.instagram.com/supermercadosuperios">Ver no Instagram</a></div>
-  <img src="assets/corrida-2.webp" width="1080" height="1440" loading="lazy" alt="Pódio feminino da 1ª Corrida SupeRios, com cinco atletas erguendo troféus">
-  <img src="assets/corrida-1.webp" width="1080" height="1440" loading="lazy" alt="Pódio masculino da 1ª Corrida SupeRios, com cinco atletas de medalha">
+<section class="rede" id="rede" aria-labelledby="t-rede">
+  <div class="onda" aria-hidden="true"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50C240 0 480 0 720 45S1200 95 1440 50S1920 0 2160 45S2640 95 2880 50V91H0Z"/></svg></div>
+  <div class="grade">
+    <h2 id="t-rede">Compra junto, vende mais barato.</h2>
+    <div class="rede-txt">
+      <p class="lead">Sozinho, um mercado independente negocia como mercado pequeno. Na Rede Uniforça, o SupeRios compra ao lado de dezenas de outros supermercados do Nordeste, e a escala vira desconto na gôndola.</p>
+      <p>O atendimento continua sendo o de quem conhece você pelo nome.</p>
+      <a class="selo" href="https://www.redeuniforca.com.br/"><img src="assets/uniforca.webp" width="400" height="285" loading="lazy" alt="Site da Rede Uniforça Supermercados"></a>
+    </div>
+    <ul class="vantagens">
+      <li><a href="https://clubeenchentedeprecobaixo.querovantagens.com/home"><strong>Clube de vantagens</strong><span>Ofertas só para quem se cadastra.</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="https://vantagens.vocedm.com.br/cartaoredeuniforca-meta"><strong>Cartão Rede Uniforça</strong><span>Mais de 30 dias para pagar, em todas as lojas da rede.</span><b aria-hidden="true">→</b></a></li>
+    </ul>
+  </div>
 </section>
 
-<nav class="atalhos" aria-label="Serviços">
-  <a href="https://wa.me/558898571706"><strong>Delivery</strong><span>Mande a lista no WhatsApp. A gente leva.</span></a>
-  <a href="https://superios.com.br/encartes"><strong>Encarte</strong><span>As ofertas que estão valendo agora.</span></a>
-  <a href="https://clubeenchentedeprecobaixo.querovantagens.com/home"><strong>Clube</strong><span>Preço que só aparece para quem se cadastra.</span></a>
-  <a href="https://vantagens.vocedm.com.br/cartaoredeuniforca-meta"><strong>Cartão</strong><span>Rede Uniforça, com mais de 30 dias para pagar.</span></a>
-</nav>
+<section class="corrida" id="corrida" aria-labelledby="t-corrida">
+  <figure class="chegada"><button type="button" data-foto="assets/chegada.webp"><img src="assets/chegada.webp" srcset="assets/chegada-m.webp 960w, assets/chegada.webp 1920w" sizes="100vw" width="1920" height="1200" loading="lazy" alt="Dezenas de corredores comemorando sob o pórtico de chegada da 1ª Corrida SupeRios"></button></figure>
+  <div class="corrida-txt"><h2 id="t-corrida">A cidade correu junto.</h2>
+    <div><p class="lead">A 1ª Corrida SupeRios levou 5 km de esporte, energia e alegria para as ruas de Monsenhor Tabosa.</p>
+    <a class="linha" href="https://superios.com.br/midias">Ver todas as fotos da corrida</a></div></div>
+  <ul class="galeria" data-rola tabindex="0" aria-label="Fotos da corrida">
+      <li class="fa"><button type="button" data-foto="assets/corrida-a.webp"><img src="assets/corrida-a-m.webp" srcset="assets/corrida-a-m.webp 600w, assets/corrida-a.webp 1200w" sizes="(max-width:760px) 70vw, 30vw" width="600" height="800" loading="lazy" alt="Corredores passando em grupo por uma rua do centro de Monsenhor Tabosa"></button><span>O pelotão no centro da cidade</span></li>
+      <li class="fb"><button type="button" data-foto="assets/corrida-b.webp"><img src="assets/corrida-b-m.webp" srcset="assets/corrida-b-m.webp 600w, assets/corrida-b.webp 1200w" sizes="(max-width:760px) 70vw, 30vw" width="600" height="800" loading="lazy" alt="Dois corredores de mãos dadas e braços erguidos, um deles com cocar"></button><span>Chegar junto também vale</span></li>
+      <li class="fc"><button type="button" data-foto="assets/corrida-c.webp"><img src="assets/corrida-c-m.webp" srcset="assets/corrida-c-m.webp 600w, assets/corrida-c.webp 1200w" sizes="(max-width:760px) 70vw, 30vw" width="600" height="800" loading="lazy" alt="Dois corredores na reta, com o público atrás da faixa"></button><span>Torcida dos dois lados da rua</span></li>
+      <li class="fd"><button type="button" data-foto="assets/corrida-d.webp"><img src="assets/corrida-d-m.webp" srcset="assets/corrida-d-m.webp 600w, assets/corrida-d.webp 1200w" sizes="(max-width:760px) 70vw, 30vw" width="600" height="800" loading="lazy" alt="Pódio feminino com cinco atletas erguendo troféus"></button><span>O pódio, já de noite</span></li>
+      <li class="fe"><button type="button" data-foto="assets/corrida-e.webp"><img src="assets/corrida-e-m.webp" srcset="assets/corrida-e-m.webp 600w, assets/corrida-e.webp 1200w" sizes="(max-width:760px) 70vw, 30vw" width="600" height="800" loading="lazy" alt="Duas pessoas com um troféu em frente à placa acesa do SupeRios"></button><span>Troféu na mão, em frente à loja</span></li>
+  </ul>
+</section>
 
-<section class="visita" id="visita">
+<section class="visita" id="visita" aria-labelledby="t-visita">
   <div class="visita-txt">
-    <h2>Rua Santo Antônio, 846.</h2>
-    <p>No Centro, a poucos minutos a pé da praça principal.</p>
-    <p class="agora" hidden></p>
-    <div class="botoes"><a class="btn amar" href="https://www.google.com/maps/dir/?api=1&destination=-4.7912644,-40.0621929">Como chegar</a><a class="btn claro" href="tel:+5588998571706">(88) 99857-1706</a></div>
+    <h2 id="t-visita">Rua Santo Antônio, 846.</h2>
+    <p class="lead">No Centro de Monsenhor Tabosa, a poucos minutos a pé da praça principal.</p>
+    <div class="botoes"><a class="btn preto" href="https://www.google.com/maps/dir/?api=1&amp;destination=-4.7912644,-40.0621929">Como chegar</a><a class="btn" href="https://wa.me/558898571706">Pedir no WhatsApp</a></div>
+    <p class="tel">Ou ligue: <a href="tel:+5588998571706">(88) 99857-1706</a></p>
   </div>
   <div class="cupom">
     <img src="assets/logo.webp" width="480" height="132" alt="" loading="lazy">
     <p>R. Santo Antônio, 846, Centro<br>Monsenhor Tabosa, CE · 63780-000</p>
-    <table><caption>Loja</caption><tr data-d="1"><th>Seg a sáb</th><td>7h às 21h</td></tr><tr data-d="0"><th>Domingo</th><td>7h às 13h<br>15h às 18h</td></tr></table>
-    <table><caption>Delivery</caption><tr><th>Seg a sáb</th><td>8h às 20h</td></tr><tr><th>Domingo</th><td>8h às 17h</td></tr></table>
+    <table><caption>Loja</caption><tr data-d="1"><th scope="row">Seg a sáb</th><td>7h às 21h</td></tr><tr data-d="0"><th scope="row">Domingo</th><td>7h às 13h<br>15h às 18h</td></tr></table>
+    <table><caption>Delivery</caption><tr><th scope="row">Seg a sáb</th><td>8h às 20h</td></tr><tr><th scope="row">Domingo</th><td>8h às 17h</td></tr></table>
+    <p class="nota">Em feriado, confirme no WhatsApp.</p>
     <p class="volte">Obrigado, volte sempre!</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <p><a href="https://www.instagram.com/supermercadosuperios">Instagram</a><a href="https://facebook.com/superios">Facebook</a><a href="mailto:sr.sac@superios.com.br">sr.sac@superios.com.br</a><a href="https://superios.com.br/trabalhe-conosco">Trabalhe conosco</a></p>
-  <p>Proposta de landing page. Site oficial: <a href="https://superios.com.br">superios.com.br</a></p>
+  <img src="assets/logo.webp" width="480" height="132" alt="Supermercado SupeRios" loading="lazy">
+  <nav aria-label="Rodapé"><a href="https://www.instagram.com/supermercadosuperios">Instagram</a><a href="https://facebook.com/superios">Facebook</a><a href="https://superios.com.br/encartes">Ofertas</a><a href="https://superios.com.br/trabalhe-conosco">Trabalhe conosco</a><a href="mailto:sr.sac@superios.com.br">sr.sac@superios.com.br</a></nav>
+  <p>Supermercado de gestão familiar em Monsenhor Tabosa, Ceará. Associado à Rede Uniforça.<br>Proposta de landing page. Site oficial: <a href="https://superios.com.br">superios.com.br</a></p>
 </footer>
+
+<dialog class="visor" aria-label="Foto ampliada"><img alt=""><p></p><div><button type="button" data-v="-1">Anterior</button><button type="button" data-v="1">Próxima</button><button type="button" data-v="0">Fechar</button></div></dialog>
 <script src="filme.js" defer></script>
 </body>
 </html>

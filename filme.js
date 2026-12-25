@@ -8,9 +8,9 @@ const cenas = [...document.querySelectorAll('.cena')];
 const avanco = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
 /* ---------- câmera: [progresso, largura, x, yFoto, yTela] ---------- */
-const LARGO = [[0,1,.5,.3,.7],[.24,1,.5,.56,.57],[.46,.8,.42,.5,.47],[.7,.76,.45,.54,.48],[.84,.7,.47,.57,.47],[1,.045,.572,.665,.5]];
-const ALTO  = [[0,.6,.41,.3,.55],[.24,.64,.41,.56,.48],[.46,.6,.4,.52,.46],[.7,.6,.41,.55,.45],[.84,.58,.42,.57,.45],[1,.03,.572,.665,.5]];
-const HORA  = [[0,0],[.24,1],[.42,1.35],[.58,2],[.74,3],[1,3]];
+const LARGO = [[0,1,.5,.42,.35],[.3,1,.5,.5,.5],[.6,.82,.46,.55,.46],[.8,.72,.48,.57,.46],[1,.045,.572,.665,.5]];
+const ALTO  = [[0,.62,.41,.42,.36],[.3,.66,.42,.5,.48],[.6,.6,.41,.52,.44],[.8,.58,.42,.56,.44],[1,.03,.572,.665,.5]];
+const HORA  = [[0,0],[.2,1],[.42,2],[.6,3],[1,3]];
 const quadroChave = (k, p) => {
   let i = 0; while (i < k.length - 2 && p > k[i + 1][0]) i++;
   const t = suave(k[i][0], k[i + 1][0], p);
@@ -101,39 +101,46 @@ async function liga() {
     const asp = w / hh, mix = clamp((asp - .6) / .75), A = quadroChave(ALTO, p), L = quadroChave(LARGO, p);
     const [z, x, yf, yt] = A.map((v, i) => v + (L[i] - v) * mix);
     gl.uniform4f(U.cam, clamp(x, z / 2, 1 - z / 2), yf, z, yt);
-    gl.uniform1f(U.hora, quadroChave(HORA, p)[0]); gl.uniform1f(U.porta, suave(.87, .985, p));
+    gl.uniform1f(U.hora, quadroChave(HORA, p)[0]); gl.uniform1f(U.porta, suave(.84, .985, p));
     gl.uniform1f(U.tempo, t); gl.uniform1f(U.aspecto, asp); gl.uniform2f(U.mouse, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  desenha(calmo ? .62 : atual, 0); quadro.classList.add('gl');
+  desenha(calmo ? 0 : atual, 0); quadro.classList.add('gl');
 }
 
 let nitidez = 1, lentos = 0, ultimo = 0;
 let mx = 0, my = 0, ax = 0, ay = 0, atual = avanco(filme);
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { ax = e.clientX / innerWidth * 2 - 1; ay = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-const FAIXAS = [[-1, -.5, .1, .17], [.2, .26, .37, .43], [.46, .52, .62, .67], [.7, .76, .85, .89]];
-const RELOGIO = [[0, 420], [.24, 720], [.58, 1070], [.8, 1255], [.86, 1260], [1, 1260]];
-const rel = $('.relogio'), relB = $('b', rel), rios = $('.rios'), ench = $('.enchente'), agua = $('.agua');
+const FAIXAS = [[-1, -.5, .1, .2], [.46, .53, .7, .77]];
+const RELOGIO = [[0, 420], [.2, 720], [.42, 1065], [.6, 1200], [.8, 1260], [1, 1260]];
+const rel = $('.relogio'), relB = $('b', rel), leito = $('.leito'), rio = $('.leito svg'), rioP = $('.leito path');
 function textos(p) {
   let sombra = 0;
   cenas.forEach((c, i) => {
     const [a, b, d, e] = FAIXAS[i], v = suave(a, b, p) * (1 - suave(d, e, p));
     c.style.opacity = v; c.style.visibility = v > .01 ? 'visible' : 'hidden';
     c.style.transform = `translateY(${((1 - suave(a, b, p)) * 34 - suave(d, e, p) * 34).toFixed(1)}px)`;
-    if (i) sombra = Math.max(sombra, v);
+    sombra = Math.max(sombra, v);
   });
-  quadro.style.setProperty('--sombra', sombra); quadro.style.setProperty('--p', clamp(p / .86));
+  quadro.style.setProperty('--sombra', sombra); quadro.style.setProperty('--p', clamp(p / .8));
   const m = Math.round(quadroChave(RELOGIO, p)[0]);
   relB.textContent = String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   rel.style.opacity = 1 - suave(.88, .93, p);
 }
-function onda(t) {
-  const p = avanco(ench), W = innerWidth, H = agua.clientHeight, nivel = H * (1.08 - 1.22 * p), amp = Math.min(38, W * .035);
-  let d = `M0 ${H}`;
-  for (let i = 0; i <= 28; i++) { const x = i / 28 * W; d += `L${x.toFixed(1)} ${(nivel + Math.sin(x / W * 7 + t * 1.5) * amp + Math.sin(x / W * 15 - t * 2.1) * amp * .4).toFixed(1)}`; }
-  agua.style.clipPath = `path("${d}L${W} ${H}Z")`;
+// o rio da história: nasce com 3 px e chega largo na seção vermelha
+function desenhaRio(desce = 1) {
+  const W = leito.clientWidth, H = rio.clientHeight, A = [], B = [], fim = innerWidth > 760 ? W * .74 : W * .62;
+  for (let y = 0; y <= H; y += 26) {
+    if (y > H * desce) break;
+    const k = y / H, ponta = desce < 1 ? Math.sqrt(clamp((H * desce - y) / 170)) : 1, l = (1.5 + Math.pow(k, 1.5) * fim / 2 + clamp((k - .95) / .05) ** 2 * fim * .45) * ponta, folga = Math.max(2, W / 2 - 1.5 - Math.pow(k, 1.5) * fim / 2);
+    const x = W / 2 + (Math.sin(y / 210) * .62 + Math.sin(y / 97 + 1) * .3) * folga * Math.min(1, y / 160);
+    A.push(`${(x - l).toFixed(1)} ${y}`); B.unshift(`${(x + l).toFixed(1)} ${y}`);
+  }
+  rioP.setAttribute('d', 'M' + A.join('L') + 'L' + B.join('L') + 'Z');
 }
+let desceu = calmo ? 1 : 0;
+desenhaRio(desceu); new ResizeObserver(() => desenhaRio(desceu)).observe(leito);
 const perto = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 let antes = scrollY;
 function laco(ms) {
@@ -145,77 +152,54 @@ function laco(ms) {
     const alvo = avanco(filme); atual += (alvo - atual) * .2; if (Math.abs(alvo - atual) < .0002) atual = alvo;
     mx += (ax - mx) * .05; my += (ay - my) * .05; textos(atual); desenha && desenha(atual, t);
   }
-  if (perto(rios)) { const r = $('.mapa').getBoundingClientRect(); rios.style.setProperty('--r', innerWidth > 820 ? clamp((innerHeight * .55 - rios.getBoundingClientRect().top) / (rios.offsetHeight * .62)) : clamp((innerHeight * .8 - r.top) / (r.height * .8))); }
-  if (perto(ench)) onda(t);
+  if (perto(leito.parentNode)) { const q = rio.getBoundingClientRect(); const d = clamp((innerHeight * .8 - q.top) / q.height); if (Math.abs(d - desceu) > .0005) desenhaRio(desceu = d); }
   ultimo = ms;
-  if (Math.abs(scrollY - antes) > 8) { topo.classList.toggle('some', scrollY > antes && scrollY > innerHeight * .5); antes = scrollY; }
+  if (Math.abs(scrollY - antes) > 8) {
+    topo.classList.toggle('some', scrollY > antes && scrollY > innerHeight * .5 && !topo.contains(document.activeElement));
+    topo.classList.toggle('cheio', scrollY > filme.offsetHeight - innerHeight * 1.2); antes = scrollY;
+  }
   requestAnimationFrame(laco);
 }
-if (calmo) agua.style.clipPath = 'none'; else { textos(atual); requestAnimationFrame(laco); }
+if (!calmo) { textos(atual); requestAnimationFrame(laco); }
+else addEventListener('scroll', () => topo.classList.toggle('cheio', scrollY > innerHeight * .8), { passive: true });
 liga().catch(e => console.warn('Sem WebGL, fica a foto.', e));
 
 /* ---------- entradas ---------- */
-document.querySelectorAll('h2').forEach(h => {
-  // o título vira palavras que sobem uma a uma
-  h.dataset.l = ''; const t = h.textContent; h.setAttribute('aria-label', t); h.textContent = '';
-  t.split(' ').forEach((p, i) => {
-    const f = document.createElement('span'), d = document.createElement('span');
-    f.className = 'ln'; f.style.cssText = `display:inline-block;vertical-align:top;--i:${i}`; f.setAttribute('aria-hidden', 'true');
-    d.textContent = p; f.append(d); h.append(f, ' ');
-  });
-});
-const olho = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('ve'); olho.unobserve(e.target);
-  if (e.target.matches('.setor')) setTimeout(() => e.target.classList.add('pronto'), 1300);
-}), { threshold: .18 });
-document.querySelectorAll('h2,.setor,.atalhos a').forEach(e => olho.observe(e));
-const bloco = (pai, filhos) => new IntersectionObserver((es, o) => {
-  if (es.some(e => e.isIntersecting)) { document.querySelectorAll(filhos).forEach(e => e.classList.add('ve')); o.disconnect(); }
-}, { threshold: .15 }).observe($(pai));
-bloco('.corrida', '.corrida img'); bloco('.visita', '.cupom');
+const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); olho.unobserve(e.target); } }), { threshold: .3 });
+document.querySelectorAll('.riscos,.mapa').forEach(e => olho.observe(e));
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { $('.cupom').classList.add('ve'); o.disconnect(); } }, { threshold: .2 }).observe($('.visita'));
 
-/* ---------- história ---------- */
-const caps = $('.caps'), cards = [...caps.children], abas = [...document.querySelectorAll('[data-cap]')], [ant, prx] = document.querySelectorAll('[data-ir]');
-let cap = -1, visto = false;
-const fim = () => caps.scrollWidth - caps.clientWidth;
-const px = i => Math.min(cards[i].offsetLeft - cards[0].offsetLeft, fim());
-const vai = i => caps.scrollTo({ left: px(clamp(i, 0, cards.length - 1)), behavior: calmo ? 'auto' : 'smooth' });
-function marca() {
-  const x = caps.scrollLeft; let i = 0;
-  cards.forEach((_, k) => { if (Math.abs(px(k) - x) < Math.abs(px(i) - x)) i = k; });
-  $('.historia').style.setProperty('--h', clamp(1 / 12 + x / Math.max(1, fim()) * 11 / 12));
-  if (visto) cards[i].classList.add('on');
-  if (i === cap) return;
-  cap = i;
-  abas.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
-  const nav = $('.hist-nav'); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: abas[i].offsetLeft - 20, behavior: 'smooth' });
-  ant.disabled = i === 0; prx.disabled = i === cards.length - 1;
-}
-caps.addEventListener('scroll', marca, { passive: true }); addEventListener('resize', marca);
-abas.forEach((a, i) => { a.onclick = () => vai(i); }); ant.onclick = () => vai(cap - 1); prx.onclick = () => vai(cap + 1);
-caps.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(cap + d); } });
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { visto = true; marca(); o.disconnect(); } }, { threshold: .3 }).observe(caps);
-// arrastar com o mouse (no celular, o dedo já faz isso sozinho)
-let pega = null;
-caps.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button) return;
-  pega = { x: e.clientX, s: caps.scrollLeft, c: cap }; caps.classList.add('pega'); caps.setPointerCapture(e.pointerId);
-});
-caps.addEventListener('pointermove', e => { if (pega) caps.scrollLeft = pega.s - (e.clientX - pega.x) * 1.15; });
-const solta = e => {
-  if (!pega) return;
-  const d = e.clientX - pega.x, c = pega.c; pega = null;
-  vai(Math.abs(d) > 60 ? c - Math.sign(d) : c); setTimeout(() => caps.classList.remove('pega'), 600);
+/* ---------- menu e índice ---------- */
+const abre = $('.abre');
+const menu = v => { topo.classList.toggle('aberto', v); abre.setAttribute('aria-expanded', v); abre.textContent = v ? 'Fechar' : 'Menu'; };
+abre.onclick = () => menu(!topo.classList.contains('aberto'));
+topo.addEventListener('click', e => { if (e.target.closest('nav a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && topo.classList.contains('aberto')) { menu(false); abre.focus(); } });
+const marcaAtual = (links, margem) => {
+  const alvo = new Map(links.filter(l => l.hash).map(l => [document.getElementById(l.hash.slice(1)), l]));
+  const o = new IntersectionObserver(es => es.forEach(e => { const l = alvo.get(e.target); if (e.isIntersecting) { alvo.forEach(k => k.removeAttribute('aria-current')); l.setAttribute('aria-current', 'true'); } else l.removeAttribute('aria-current'); }), { rootMargin: margem });
+  alvo.forEach((_, el) => o.observe(el));
 };
-caps.addEventListener('pointerup', solta); caps.addEventListener('pointercancel', solta);
-marca();
+marcaAtual([...document.querySelectorAll('#menu a')], '-45% 0px -54%');
+marcaAtual([...document.querySelectorAll('.indice a')], '-35% 0px -60%');
+
+/* ---------- fotos ampliadas ---------- */
+const visor = $('.visor'), fotos = [...document.querySelectorAll('[data-foto]')];
+let foto = 0;
+const mostra = i => {
+  foto = (i + fotos.length) % fotos.length; const b = fotos[foto], im = $('img', b);
+  $('img', visor).src = b.dataset.foto; $('img', visor).alt = im.alt; $('p', visor).textContent = `${im.alt}. ${foto + 1} de ${fotos.length}`;
+};
+fotos.forEach((b, i) => { b.onclick = () => { mostra(i); visor.showModal(); }; });
+visor.addEventListener('click', e => { const v = e.target.dataset.v; if (v === '0' || e.target === visor) visor.close(); else if (v) mostra(foto + +v); });
+visor.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) mostra(foto + d); });
+visor.addEventListener('close', () => fotos[foto].focus());
 
 /* ---------- aberto agora? (horário normal, fuso de Fortaleza) ---------- */
 const f = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Fortaleza', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
 const dom = f.weekday === 'Sun', min = +f.hour * 60 + +f.minute;
 const turnos = dom ? [[420, 780], [900, 1080]] : [[420, 1260]], dentro = turnos.find(([a, b]) => min >= a && min < b), prox = turnos.find(([a]) => min < a);
-const ag = $('.agora'); ag.hidden = false;
-ag.textContent = dentro ? `Aberto agora, até as ${dentro[1] / 60}h. Em feriado, confirme no WhatsApp.` : prox ? `Fechado agora. Abre hoje às ${prox[0] / 60}h. Em feriado, confirme no WhatsApp.` : 'Fechado agora. Abre amanhã às 7h. Em feriado, confirme no WhatsApp.';
+const hs = m => `${m / 60}h`;
+$('.agora').textContent = dentro ? `Aberto agora, até ${hs(dentro[1])}` : prox ? `Fechado agora, abre às ${hs(prox[0])}` : 'Fechado agora, abre amanhã às 7h';
 $(`tr[data-d="${dom ? 0 : 1}"]`).classList.add('hoje');
 })();
