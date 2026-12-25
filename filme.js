@@ -95,11 +95,13 @@ async function liga() {
   });
   const U = Object.fromEntries(['cam', 'hora', 'porta', 'tempo', 'aspecto', 'mouse'].map(n => [n, u(n)]));
   tela.addEventListener('webglcontextlost', () => { desenha = null; quadro.classList.remove('gl'); });
+  let t0 = null;
   desenha = (p, t) => {
+    if (t0 === null && t) t0 = t; const ent = calmo ? 0 : Math.pow(1 - clamp((t - (t0 ?? t)) / 2.2), 3);
     const w = tela.clientWidth, hh = tela.clientHeight, d = Math.min(devicePixelRatio, 1.5) * nitidez, W = w * d | 0, H = hh * d | 0;
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; gl.viewport(0, 0, W, H); }
     const asp = w / hh, mix = clamp((asp - .6) / .75), A = quadroChave(ALTO, p), L = quadroChave(LARGO, p);
-    const [z, x, yf, yt] = A.map((v, i) => v + (L[i] - v) * mix);
+    let [z, x, yf, yt] = A.map((v, i) => v + (L[i] - v) * mix); z *= 1 - .3 * ent;
     gl.uniform4f(U.cam, clamp(x, z / 2, 1 - z / 2), yf, z, yt);
     gl.uniform1f(U.hora, quadroChave(HORA, p)[0]); gl.uniform1f(U.porta, suave(.84, .985, p));
     gl.uniform1f(U.tempo, t); gl.uniform1f(U.aspecto, asp); gl.uniform2f(U.mouse, mx, my);
@@ -166,7 +168,131 @@ liga().catch(e => console.warn('Sem WebGL, fica a foto.', e));
 
 /* ---------- entradas ---------- */
 const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); olho.unobserve(e.target); } }), { threshold: .3 });
-document.querySelectorAll('.riscos,.mapa').forEach(e => olho.observe(e));
+// títulos sobem palavra por palavra
+document.querySelectorAll('h2,.setor h3').forEach(e => {
+  e.innerHTML = e.textContent.trim().split(/\s+/).map((p, i) => `<span class="pal" style="--i:${i}"><span>${p}</span></span>`).join(' ');
+});
+document.querySelectorAll('.larga h3 i').forEach((e, i) => e.style.setProperty('--i', i));
+document.querySelectorAll('.linhagem li').forEach((e, i) => e.style.setProperty('--i', i));
+document.querySelectorAll('.riscos,.mapa,h2,.setor h3,.larga h3,.linhagem,blockquote.cap,.placa,.noite,[data-ve]').forEach(e => olho.observe(e));
+
+/* ---------- hortifruti: uma enchente de frutas ----------
+   cada fruta é um corpo de 1 a 3 bolas presas entre si; a imagem acompanha o ângulo */
+const FRUTAS = { // [recorte na folha], largura relativa, bolas [x, y, raio] em larguras da fruta
+  abacate: [[414, 517, 231, 279], .68, [[.5, .4, .34], [.5, .73, .46]]],
+  abacaxi: [[0, 0, 204, 511], .6, [[.5, .42, .28], [.5, 1.2, .36], [.5, 1.98, .49]]],
+  bananas: [[0, 517, 408, 327], 1.2, [[.3, .5, .25], [.72, .42, .28]]],
+  brocolis: [[1206, 0, 323, 356], .95, [[.5, .4, .42], [.47, .88, .19]]],
+  maca: [[0, 850, 251, 260], .74, [[.5, .55, .48]]],
+  mamao: [[210, 0, 210, 489], .62, [[.5, .42, .36], [.5, 1.12, .47], [.5, 1.78, .46]]],
+  manga: [[976, 850, 323, 188], .95, [[.27, .28, .26], [.71, .3, .28]]],
+  melancia: [[426, 0, 544, 488], 1.6, [[.4, .43, .42], [.72, .66, .23]]],
+  tomate: [[528, 850, 442, 210], 1.3, [[.17, .305, .165], [.5, .305, .165], [.835, .3, .165]]],
+  tangerina: [[976, 0, 224, 373], .66, [[.46, 1.2, .46]]],
+  pim0: [[651, 517, 272, 271], .8, [[.5, .5, .47]]], pim1: [[257, 850, 265, 251], .78, [[.5, .47, .47]]],
+  pim2: [[929, 517, 265, 267], .78, [[.5, .5, .47]]], pim3: [[1200, 517, 251, 266], .74, [[.5, .52, .47]]]
+};
+const FILA = ['melancia', 'bananas', 'pim0', 'abacaxi', 'manga', 'tomate', 'tangerina', 'mamao', 'pim1', 'maca', 'brocolis', 'abacate', 'pim2', 'bananas', 'tangerina', 'manga', 'maca', 'pim3', 'tomate', 'abacaxi', 'melancia', 'tangerina', 'abacate', 'pim0', 'maca', 'brocolis', 'manga', 'mamao', 'tomate', 'tangerina'];
+const horti = $('.horti'), banca = $('.banca');
+async function enchente() {
+  const folha = await carrega('assets/frutas.webp'), c = banca.getContext('2d');
+  let W, H, D, U, corpos, P, fila, parado = 0, vivo = false, visto = false, toque = null, relogio = 0, resto = 0, ant = 0;
+  const pronta = new Map();
+  const sprite = n => { // cada fruta é pintada uma vez, já no tamanho certo e com sombra
+    if (!pronta.has(n)) {
+      const [[x, y, w, h], t] = FRUTAS[n], L = t * U * D, A = L * h / w, m = 14 * D, k = document.createElement('canvas');
+      k.width = L + 2 * m; k.height = A + 2 * m; const g = k.getContext('2d');
+      g.shadowColor = '#0c3f2266'; g.shadowBlur = 9 * D; g.shadowOffsetY = 4 * D; g.imageSmoothingQuality = 'high'; g.drawImage(folha, x, y, w, h, m, m, L, A);
+      pronta.set(n, { k, m });
+    }
+    return pronta.get(n);
+  };
+  const solta = n => {
+    const [[, , w, h], t, bolas] = FRUTAS[n], L = t * U, ang = (Math.random() - .5) * 2.4, X = L * .6 + Math.random() * Math.max(1, W - L * 1.2), Y = -L * h / w * .75;
+    const cx = bolas.reduce((s, b) => s + b[0], 0) / bolas.length, cy = bolas.reduce((s, b) => s + b[1], 0) / bolas.length, co = Math.cos(ang), si = Math.sin(ang);
+    const o = { n, L, cx, cy, ang, ps: [], base: Math.atan2(bolas.at(-1)[1] - bolas[0][1], bolas.at(-1)[0] - bolas[0][0]), lig: [] };
+    o.ps = bolas.map(([a, b, r]) => { const dx = (a - cx) * L, dy = (b - cy) * L, x = X + dx * co - dy * si, y = Y + dx * si + dy * co; return { x, y, px: x - (Math.random() - .5) * 2, py: y - 4, r: r * L, o }; });
+    for (let i = 0; i < o.ps.length; i++) for (let k = i + 1; k < o.ps.length; k++) o.lig.push([o.ps[i], o.ps[k], Math.hypot(o.ps[i].x - o.ps[k].x, o.ps[i].y - o.ps[k].y)]);
+    corpos.push(o); P.push(...o.ps);
+  };
+  const passo = () => {
+    let max = 0;
+    for (const p of P) {
+      let vx = (p.x - p.px) * .997, vy = (p.y - p.py) * .997 + .19;
+      if (toque) { const dx = p.x - toque.x, dy = p.y - toque.y, d = Math.hypot(dx, dy) || 1, R = p.r + toque.r; if (d < R) { const f = (R - d) * .06; vx += dx / d * f + toque.vx * .035; vy += dy / d * f + toque.vy * .035; } }
+      const v = Math.hypot(vx, vy); if (v > 16) { vx *= 16 / v; vy *= 16 / v; } if (v > max) max = v;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j]; if (a.o === b.o) continue;
+        const dx = b.x - a.x, R = a.r + b.r; if (dx > R || dx < -R) continue; const dy = b.y - a.y, q = dx * dx + dy * dy; if (q >= R * R || !q) continue;
+        const d = Math.sqrt(q), ma = a.r * a.r, mb = b.r * b.r, e = (R - d) / d / (ma + mb) * .8; a.x -= dx * e * mb; a.y -= dy * e * mb; b.x += dx * e * ma; b.y += dy * e * ma;
+        // atrito entre as frutas
+        const nx = dx / d, ny = dy / d, rv = ((b.x - b.px) - (a.x - a.px)) * -ny + ((b.y - b.py) - (a.y - a.py)) * nx, s = rv * .06; a.px += ny * s; a.py -= nx * s; b.px -= ny * s; b.py += nx * s;
+      }
+      for (const o of corpos) for (const [a, b, l] of o.lig) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, e = (d - l) / d / 2; a.x += dx * e; a.y += dy * e; b.x -= dx * e; b.y -= dy * e; }
+      for (const p of P) {
+        if (p.x < p.r) { p.x = p.r; } else if (p.x > W - p.r) { p.x = W - p.r; }
+        if (p.y > H - p.r) { const vy = p.y - p.py; p.y = H - p.r; if (vy > 2 && !k) p.py = p.y + vy * .28; p.px += (p.x - p.px) * .12; }
+      }
+    }
+    for (const o of corpos) if (o.ps.length < 2) o.ang += (o.ps[0].x - o.ps[0].px) / o.ps[0].r; else { const a = o.ps[0], b = o.ps.at(-1); o.ang = Math.atan2(b.y - a.y, b.x - a.x) - o.base; }
+    return max;
+  };
+  const pinta = () => {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, banca.width, banca.height);
+    for (const o of corpos) {
+      const s = sprite(o.n); let x = 0, y = 0; for (const p of o.ps) { x += p.x; y += p.y; } x /= o.ps.length; y /= o.ps.length;
+      const co = Math.cos(o.ang), si = Math.sin(o.ang); c.setTransform(co, si, -si, co, x * D, y * D); c.drawImage(s.k, -o.cx * o.L * D - s.m, -o.cy * o.L * D - s.m);
+    }
+  };
+  const quadroFruta = ms => {
+    if (!vivo) return;
+    const dt = Math.min(ms - ant, 34); ant = ms; relogio += dt; resto += dt;
+    if (fila.length && relogio > 75) { solta(fila.shift()); relogio = 0; }
+    let max = 0; while (resto >= 8.34) { max = passo(); resto -= 8.34; }
+    if (toque) { toque.vx *= .8; toque.vy *= .8; if (ms - toque.t > 160) toque = null; }
+    pinta();
+    parado = !fila.length && !toque && max < .32 ? parado + 1 : 0;
+    if (parado > 45) { vivo = false; return; }
+    requestAnimationFrame(quadroFruta);
+  };
+  const acorda = () => { parado = 0; if (!vivo && visto && !calmo) { vivo = true; ant = performance.now(); requestAnimationFrame(quadroFruta); } };
+  const mede = () => {
+    const w = banca.clientWidth, h = banca.clientHeight; if (w === W && Math.abs(h - H) < 2) return;
+    W = w; H = h; D = Math.min(devicePixelRatio, 2); banca.width = W * D; banca.height = H * D; U = clamp(Math.sqrt(W * H) * .165, 92, 205); pronta.clear(); corpos = []; P = [];
+    fila = [...FILA, ...FILA].slice(0, Math.round(clamp(W * H * .47 / (U * U * .72), 14, 38)));
+    if (calmo) { fila.forEach(n => { solta(n); for (let i = 0; i < 40; i++) passo(); }); for (let i = 0; i < 500; i++) passo(); fila = []; pinta(); } else acorda();
+  };
+  mede(); new ResizeObserver(mede).observe(banca);
+  new IntersectionObserver(es => { visto = es.at(-1).isIntersecting; if (visto) acorda(); else vivo = false; }, { threshold: .22 }).observe(horti);
+  const move = (e, forca) => {
+    const q = banca.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top;
+    toque = { x, y, vx: toque ? clamp(x - toque.x, -60, 60) : 0, vy: toque ? clamp(y - toque.y, -60, 60) : 0, r: U * forca, t: performance.now() }; acorda();
+  };
+  banca.addEventListener('pointermove', e => move(e, .42), { passive: true });
+  banca.addEventListener('pointerdown', e => { move(e, 1.1); for (const p of P) { const d = Math.hypot(p.x - toque.x, p.y - toque.y); if (d < U * 1.7) p.py += (1 - d / U / 1.7) * 15; } });
+}
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); enchente().catch(() => {}); } }, { rootMargin: '900px' }).observe(horti);
+
+/* ---------- açougue: sal grosso e profundidade ---------- */
+const acou = $('.acou'), az = (a, b) => a + Math.random() * (b - a);
+if (!calmo) $('.sal').innerHTML = Array.from({ length: innerWidth < 760 ? 20 : 34 }, () => `<i style="--x:${az(2, 98).toFixed(1)}%;--t:${az(2.5, 6).toFixed(1)}px;--r:${az(0, 90) | 0}deg;--d:${az(2.2, 4.6).toFixed(2)}s;--a:-${az(0, 4.6).toFixed(2)}s;--v:${az(-50, 50) | 0}px"></i>`).join('');
+new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting))).observe(acou);
+acou.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const q = acou.getBoundingClientRect(); acou.style.setProperty('--mx', (e.clientX - q.left) / q.width * 2 - 1); acou.style.setProperty('--my', (e.clientY - q.top) / q.height * 2 - 1); }, { passive: true });
+
+/* ---------- corrida: confete na chegada ---------- */
+function confete() {
+  const t = $('.confete'), c = t.getContext('2d'), W = t.width = t.clientWidth, H = t.height = t.clientHeight, cor = ['#ffb60a', '#d3101c', '#fff', '#ffb60a', '#19c3d8'];
+  const ps = Array.from({ length: W < 760 ? 70 : 150 }, (_, i) => { const l = i % 2; return { x: l ? W * .87 : W * .13, y: H * .3, vx: (l ? -1 : 1) * az(40, W * .55), vy: az(-H * .95, -H * .1), a: az(0, 6), va: az(-9, 9), s: az(6, 13), c: cor[i % 5] }; });
+  let ant = 0, vida = 0;
+  const q = ms => { const dt = ant ? Math.min((ms - ant) / 1000, .05) : 0; ant = ms; vida += dt; c.clearRect(0, 0, W, H); if (vida > 4.2) return;
+    for (const p of ps) { p.vy += H * .85 * dt; p.vx *= 1 - 1.1 * dt; p.vy *= 1 - 1.3 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; c.setTransform(Math.cos(p.a), Math.sin(p.a), -Math.sin(p.a), Math.cos(p.a), p.x, p.y); c.fillStyle = p.c; c.fillRect(-p.s / 2, -p.s / 4 * Math.cos(p.a * 2), p.s, p.s / 2 * Math.cos(p.a * 2)); }
+    c.setTransform(1, 0, 0, 1, 0, 0); requestAnimationFrame(q); };
+  requestAnimationFrame(q);
+}
+if (!calmo) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); confete(); } }, { threshold: .5 }).observe($('.chegada'));
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { $('.cupom').classList.add('ve'); o.disconnect(); } }, { threshold: .2 }).observe($('.visita'));
 
 /* ---------- menu e índice ---------- */
